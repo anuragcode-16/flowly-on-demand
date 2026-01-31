@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Zap, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -12,6 +13,7 @@ const navLinks = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <motion.nav
@@ -45,10 +47,18 @@ export function Navbar() {
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <GlassButton variant="ghost" size="sm">
+            <GlassButton 
+              variant="ghost" 
+              size="sm"
+              onClick={() => navigate("/signin?role=user")}
+            >
               Sign In
             </GlassButton>
-            <GlassButton variant="primary" size="sm">
+            <GlassButton 
+              variant="primary" 
+              size="sm"
+              onClick={() => navigate("/signup?role=user")}
+            >
               Get Started
             </GlassButton>
           </div>
@@ -81,10 +91,26 @@ export function Navbar() {
                 </a>
               ))}
               <div className="flex gap-3 pt-4">
-                <GlassButton variant="ghost" size="sm" className="flex-1">
+                <GlassButton 
+                  variant="ghost" 
+                  size="sm" 
+                  className="flex-1"
+                  onClick={() => {
+                    navigate("/signin?role=user");
+                    setIsOpen(false);
+                  }}
+                >
                   Sign In
                 </GlassButton>
-                <GlassButton variant="primary" size="sm" className="flex-1">
+                <GlassButton 
+                  variant="primary" 
+                  size="sm" 
+                  className="flex-1"
+                  onClick={() => {
+                    navigate("/signup?role=user");
+                    setIsOpen(false);
+                  }}
+                >
                   Get Started
                 </GlassButton>
               </div>
